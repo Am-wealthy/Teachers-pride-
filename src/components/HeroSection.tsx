@@ -1,4 +1,4 @@
-import { ArrowRight, Sparkles } from 'lucide-react';
+import { ArrowRight, Download, Sparkles } from 'lucide-react';
 import { SpreadCardSlideshow } from './SpreadCardSlideshow';
 
 const GET_STARTED_URL = 'https://teachers-helper-mu.vercel.app';
@@ -50,10 +50,13 @@ export function HeroSection() {
             </a>
 
             <a
-              href="#live-demo"
+              href={GET_STARTED_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-[#DCE4F2] bg-white px-6 py-3 text-sm font-semibold text-[#0A193B] transition-colors hover:border-[#C9982C]/60 hover:bg-[#F7F9FC] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9982C]"
             >
-              <span>See Live Demo</span>
+              <Download className="h-4 w-4 text-[#14357A]" />
+              <span>Download the App</span>
             </a>
           </div>
 
