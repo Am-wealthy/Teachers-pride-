@@ -22,6 +22,24 @@ export default defineConfig(() => {
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }
+
+          if (fs.existsSync(distDir)) {
+            const rawSiteUrl =
+              process.env.SITE_URL ||
+              (process.env.VERCEL_PROJECT_PRODUCTION_URL
+                ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+                : process.env.VERCEL_URL
+                  ? `https://${process.env.VERCEL_URL}`
+                  : process.env.APP_URL || 'https://teachers-pride.vercel.app');
+            const siteUrl = rawSiteUrl.replace(/\/+$/, '');
+            const today = new Date().toISOString().slice(0, 10);
+
+            const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>${siteUrl}/</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>1.0</priority>\n  </url>\n</urlset>\n`;
+            const robotsTxt = `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\n`;
+
+            fs.writeFileSync(path.resolve(distDir, 'sitemap.xml'), sitemapXml, 'utf8');
+            fs.writeFileSync(path.resolve(distDir, 'robots.txt'), robotsTxt, 'utf8');
+          }
         },
       },
     ],
