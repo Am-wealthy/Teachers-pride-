@@ -18,6 +18,12 @@ export default function App() {
     if (params.get('autostart') === '1') {
       setStudioOpen(true);
     }
+
+    const canonicalUrl = `${window.location.origin}${window.location.pathname}`;
+    const canonicalEl = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (canonicalEl) canonicalEl.href = canonicalUrl;
+    const ogUrlEl = document.querySelector<HTMLMetaElement>('meta[property="og:url"]');
+    if (ogUrlEl) ogUrlEl.content = canonicalUrl;
   }, []);
 
   const openStudio = (sheetId?: string) => {
@@ -27,7 +33,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#FFFFFF] text-[#0A193B]">
-      <Navbar onLaunchApp={() => openStudio()} />
+      <Navbar />
       <main>
         <HeroSection />
         <WalkthroughSection onTryStudio={() => openStudio()} />

@@ -4,14 +4,27 @@ import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
 
+function resolveSiteUrl(): string {
+  const rawSiteUrl =
+    process.env.SITE_URL ||
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : process.env.VERCEL_URL
+        ? `https://${process.env.VERCEL_URL}`
+        : process.env.APP_URL || 'https://teachers-pride.vercel.app');
+  return rawSiteUrl.replace(/\/+$/, '');
+}
+
 export default defineConfig(() => {
   return {
     plugins: [
       react(),
       tailwindcss(),
       {
-        name: 'copy-unbundled-src-assets',
-        apply: 'build',
+        name: 'seo-and-unbundled-assets',
+        transformIndexHtml(html: string): string {
+          return html.replace(/__SITE_URL__/g, resolveSiteUrl());
+        },
         closeBundle(error?: Error): void {
           if (error) {
             return;
@@ -24,14 +37,7 @@ export default defineConfig(() => {
           }
 
           if (fs.existsSync(distDir)) {
-            const rawSiteUrl =
-              process.env.SITE_URL ||
-              (process.env.VERCEL_PROJECT_PRODUCTION_URL
-                ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-                : process.env.VERCEL_URL
-                  ? `https://${process.env.VERCEL_URL}`
-                  : process.env.APP_URL || 'https://teachers-pride.vercel.app');
-            const siteUrl = rawSiteUrl.replace(/\/+$/, '');
+            const siteUrl = resolveSiteUrl();
             const today = new Date().toISOString().slice(0, 10);
 
             const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>${siteUrl}/</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>1.0</priority>\n  </url>\n</urlset>\n`;
