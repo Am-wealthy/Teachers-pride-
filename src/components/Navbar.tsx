@@ -23,9 +23,9 @@ export function Navbar() {
         >
           <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#D4AF37]/45 bg-[#0A193B] shadow-xs">
             <img
-              src="/assets/aistudio/Gemini_Generated_Image_xux120xux120xux1_6409f477.jpeg"
+              src="/assets/aistudio/Gemini_Generated_Image_f07f90297e115874_0758ee8a.jpeg"
               alt="Teachers Pride logo"
-              className="h-full w-full object-cover object-center scale-[1.54]"
+              className="h-full w-full object-cover object-center"
             />
           </span>
           <span className="truncate text-base font-extrabold tracking-[-0.03em] text-[#0A193B] sm:text-lg">

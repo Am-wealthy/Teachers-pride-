@@ -67,9 +67,9 @@ export function FooterSection() {
               <div className="flex items-center gap-2.5">
                 <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#D4AF37]/45 bg-[#0A193B] shadow-2xs">
                   <img
-                    src="/assets/aistudio/Gemini_Generated_Image_xux120xux120xux1_6409f477.jpeg"
+                    src="/assets/aistudio/Gemini_Generated_Image_f07f90297e115874_0758ee8a.jpeg"
                     alt="Teachers Pride logo"
-                    className="h-full w-full object-cover object-center scale-[1.54]"
+                    className="h-full w-full object-cover object-center"
                   />
                 </span>
                 <span className="text-base font-bold tracking-[-0.03em] text-[#0A193B]">
