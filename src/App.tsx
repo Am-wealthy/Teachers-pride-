@@ -24,6 +24,16 @@ export default function App() {
     if (canonicalEl) canonicalEl.href = canonicalUrl;
     const ogUrlEl = document.querySelector<HTMLMetaElement>('meta[property="og:url"]');
     if (ogUrlEl) ogUrlEl.content = canonicalUrl;
+
+    try {
+      void fetch('https://teachers-helper-mu.vercel.app/health', {
+        method: 'GET',
+        mode: 'no-cors',
+        cache: 'no-store',
+      }).catch(() => {});
+    } catch {
+      // Silent pre-warm ping: intentionally ignore any errors
+    }
   }, []);
 
   const openStudio = (sheetId?: string) => {
