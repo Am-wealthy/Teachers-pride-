@@ -1,9 +1,19 @@
-import { ArrowRight, Download, Sparkles } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Download, Sparkles } from 'lucide-react';
 import { SpreadCardSlideshow } from './SpreadCardSlideshow';
 
-const GET_STARTED_URL = 'https://teachers-helper-mu.vercel.app';
+interface HeroSectionProps {
+  onLaunchApp: () => void;
+  onDownloadApp: () => void;
+  isAppInstalled?: boolean;
+  isDownloading?: boolean;
+}
 
-export function HeroSection() {
+export function HeroSection({
+  onLaunchApp,
+  onDownloadApp,
+  isAppInstalled = false,
+  isDownloading = false,
+}: HeroSectionProps) {
   return (
     <section className="relative overflow-x-clip border-b border-[#E2E8F0] bg-[#FFFFFF] pb-16 pt-12 sm:pb-24 sm:pt-20">
       {/* Subtle architectural grid & Royal Navy / Warm Gold ambient glows */}
@@ -39,25 +49,34 @@ export function HeroSection() {
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3.5">
-            <a
-              href={GET_STARTED_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-[#0A193B] px-7 py-3 text-sm font-semibold text-white shadow-[0_12px_28px_-10px_rgba(10,25,59,0.45)] transition-all duration-150 hover:bg-[#14357A] hover:-translate-y-0.5 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9982C]"
+            <button
+              type="button"
+              onClick={onLaunchApp}
+              className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-[#0A193B] px-7 py-3 text-sm font-semibold text-white shadow-[0_12px_28px_-10px_rgba(10,25,59,0.45)] transition-all duration-150 hover:bg-[#14357A] hover:-translate-y-0.5 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9982C]"
             >
               <span>Get Started Free</span>
               <ArrowRight className="h-4 w-4 text-[#E5C158]" />
-            </a>
+            </button>
 
-            <a
-              href={GET_STARTED_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-[#DCE4F2] bg-white px-6 py-3 text-sm font-semibold text-[#0A193B] transition-colors hover:border-[#C9982C]/60 hover:bg-[#F7F9FC] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9982C]"
+            <button
+              type="button"
+              onClick={onDownloadApp}
+              disabled={isDownloading}
+              className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-[#DCE4F2] bg-white px-6 py-3 text-sm font-semibold text-[#0A193B] transition-colors hover:border-[#C9982C]/60 hover:bg-[#F7F9FC] disabled:opacity-70 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9982C]"
             >
-              <Download className="h-4 w-4 text-[#14357A]" />
-              <span>Download the App</span>
-            </a>
+              {isAppInstalled ? (
+                <CheckCircle2 className="h-4 w-4 text-[#059669]" />
+              ) : (
+                <Download className="h-4 w-4 text-[#14357A]" />
+              )}
+              <span>
+                {isAppInstalled
+                  ? 'App Installed'
+                  : isDownloading
+                    ? 'Starting Install...'
+                    : 'Download the App'}
+              </span>
+            </button>
           </div>
 
           {/* Precision Metrics Strip */}

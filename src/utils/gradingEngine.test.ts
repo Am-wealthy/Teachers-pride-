@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { SAMPLE_BROADSHEETS } from '../data/sampleSheets';
+import { SAMPLE_BROADSHEETS } from '../data/landingSampleSheets';
 import { calculateBroadsheet, clampScore, determineGrade } from './gradingEngine';
 import { generateBroadsheetPdfBytes } from './pdfGenerator';
 

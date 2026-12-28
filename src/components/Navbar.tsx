@@ -1,8 +1,6 @@
 import { useState } from 'react';
 import { ArrowRight, Menu, X } from 'lucide-react';
 
-const APP_URL = 'https://teachers-helper-mu.vercel.app';
-
 const NAV_LINKS = [
   { label: 'How It Works', href: '#how-it-works' },
   { label: 'Live Demo', href: '#live-demo' },
@@ -10,7 +8,11 @@ const NAV_LINKS = [
   { label: 'FAQ', href: '#faq' },
 ];
 
-export function Navbar() {
+interface NavbarProps {
+  onLaunchApp: () => void;
+}
+
+export function Navbar({ onLaunchApp }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
@@ -51,15 +53,14 @@ export function Navbar() {
 
         {/* Royal Navy Pill CTA + Mobile Drawer Trigger */}
         <div className="flex items-center gap-2">
-          <a
-            href={APP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden sm:inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-[#0A193B] px-4 py-2 text-xs font-semibold text-white shadow-xs transition-all duration-150 hover:bg-[#14357A] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9982C]"
+          <button
+            type="button"
+            onClick={onLaunchApp}
+            className="hidden sm:inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-[#0A193B] px-4 py-2 text-xs font-semibold text-white shadow-xs transition-all duration-150 hover:bg-[#14357A] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9982C]"
           >
             <span>Launch App</span>
             <ArrowRight className="h-3.5 w-3.5 text-[#E5C158]" />
-          </a>
+          </button>
 
           <button
             type="button"
@@ -90,16 +91,17 @@ export function Navbar() {
                 {link.label}
               </a>
             ))}
-            <a
-              href={APP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setMobileOpen(false)}
-              className="mt-2 inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-full bg-[#0A193B] px-4 py-2.5 text-xs font-semibold text-white"
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                onLaunchApp();
+              }}
+              className="mt-2 inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-full bg-[#0A193B] px-4 py-2.5 text-xs font-semibold text-white cursor-pointer"
             >
               <span>Launch App</span>
               <ArrowRight className="h-3.5 w-3.5 text-[#E5C158]" />
-            </a>
+            </button>
           </nav>
         </div>
       )}

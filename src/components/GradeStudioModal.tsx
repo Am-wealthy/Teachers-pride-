@@ -1,6 +1,6 @@
 import { useEffect, useState, type ChangeEvent } from 'react';
 import { CheckCircle2, Download, Plus, Upload, X } from 'lucide-react';
-import { SAMPLE_BROADSHEETS } from '../data/sampleSheets';
+import { SAMPLE_BROADSHEETS } from '../data/landingSampleSheets';
 import {
   calculateBroadsheet,
   type BroadsheetInput,

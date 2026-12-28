@@ -1,196 +1,76 @@
 <!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="TeachPride" />
+    <meta name="format-detection" content="telephone=no" />
+    <title>Teachers Pride</title>
+    <meta name="description" content="Click to start working on the student results without stress ." />
+    <meta name="keywords" content="Teachers Pride, student results, score sheet scanner, school report card generator, grade calculation, Nigeria school portal" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="google-site-verification" content="Brj0vFF-9UXRcZXSwV2gahtY-yMQ27v_YxOFudjJI-Y" />
-    <title>Teachers Pride – Automated Grading &amp; Result PDFs</title>
-    <meta
-      name="description"
-      content="Snap any grade sheet to calculate 1st, 2nd, 3rd Term &amp; Annual results automatically and export print-ready PDF report cards with Teachers Pride."
-    />
-    <meta
-      name="keywords"
-      content="Teachers Pride, Fav Lis Noble Tech Company, automated grading software, result sheet calculator, 1st term 2nd term 3rd term annual result, PDF report card generator, school broadsheet generator"
-    />
-    <meta name="author" content="Fav Lis Noble Tech Company" />
-    <meta name="application-name" content="Teachers Pride" />
-    <meta name="theme-color" content="#0A193B" />
-    <meta
-      name="robots"
-      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
-    />
-    <meta
-      name="googlebot"
-      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
-    />
-
-    <link rel="canonical" href="__SITE_URL__/" />
-    <link
-      rel="icon"
-      type="image/jpeg"
-      href="/assets/aistudio/Gemini_Generated_Image_f07f90297e115874_0758ee8a.jpeg"
-    />
-    <link
-      rel="apple-touch-icon"
-      href="/assets/aistudio/Gemini_Generated_Image_f07f90297e115874_0758ee8a.jpeg"
-    />
-
-    <!-- OpenGraph Social Metadata -->
+    <meta name="theme-color" content="#0B0F19" />
+    <link rel="canonical" id="canonical-link" href="/" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png?v=2" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
+    
+    <!-- Open Graph (OG) Meta Tags for WhatsApp, Telegram & Social Previews -->
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="en_US" />
-    <meta property="og:url" content="__SITE_URL__/" />
-    <meta property="og:title" content="Teachers Pride – Automated Grading &amp; Result PDFs" />
-    <meta
-      property="og:description"
-      content="Snap any grade sheet to calculate 1st, 2nd, 3rd Term &amp; Annual results automatically and export print-ready PDF report cards with Teachers Pride."
-    />
+    <meta property="og:title" content="Teachers Pride" />
+    <meta property="og:description" content="Click to start working on the student results without stress ." />
+    <meta property="og:image" content="/assets/aistudio/Gemini_Generated_Image_f07f90297e115874_0758ee8a.jpeg" />
+    <meta property="og:image:width" content="1024" />
+    <meta property="og:image:height" content="1024" />
     <meta property="og:site_name" content="Teachers Pride" />
-    <meta
-      property="og:image"
-      content="__SITE_URL__/assets/aistudio/Gemini_Generated_Image_g119njg119njg119_bfee157c.jpeg"
-    />
-    <meta
-      property="og:image:alt"
-      content="Teachers Pride three-step grading workflow: upload grade sheet, automatic calculation, instant PDF result sheet"
-    />
 
-    <!-- Twitter / X Social Card -->
+    <!-- Twitter Card Meta Tags -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Teachers Pride – Automated Grading &amp; Result PDFs" />
-    <meta
-      name="twitter:description"
-      content="Snap any grade sheet to calculate 1st, 2nd, 3rd Term &amp; Annual results automatically and export print-ready PDF report cards with Teachers Pride."
-    />
-    <meta
-      name="twitter:image"
-      content="__SITE_URL__/assets/aistudio/Gemini_Generated_Image_g119njg119njg119_bfee157c.jpeg"
-    />
-    <meta
-      name="twitter:image:alt"
-      content="Teachers Pride three-step automated grading and instant result sheet workflow"
-    />
+    <meta name="twitter:title" content="Teachers Pride" />
+    <meta name="twitter:description" content="Click to start working on the student results without stress ." />
+    <meta name="twitter:image" content="/assets/aistudio/Gemini_Generated_Image_f07f90297e115874_0758ee8a.jpeg" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
+    <script>
+      (function () {
+        try {
+          var canonicalUrl = window.location.origin + window.location.pathname;
+          var linkEl = document.getElementById("canonical-link");
+          if (linkEl) linkEl.setAttribute("href", canonicalUrl);
+          var ogUrl = document.createElement("meta");
+          ogUrl.setAttribute("property", "og:url");
+          ogUrl.setAttribute("content", canonicalUrl);
+          document.head.appendChild(ogUrl);
+        } catch (e) {}
+      })();
+    </script>
 
-    <!-- Schema.org Structured Data for Google Search Recognition -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "Organization",
-            "@id": "__SITE_URL__/#organization",
-            "name": "Fav Lis Noble Tech Company",
-            "url": "__SITE_URL__/",
-            "email": "support@favlisnoble.com",
-            "logo": {
-              "@type": "ImageObject",
-              "url": "__SITE_URL__/assets/aistudio/Gemini_Generated_Image_f07f90297e115874_0758ee8a.jpeg"
-            },
-            "sameAs": [
-              "https://teachers-helper-mu.vercel.app"
-            ]
-          },
-          {
-            "@type": "WebSite",
-            "@id": "__SITE_URL__/#website",
-            "url": "__SITE_URL__/",
-            "name": "Teachers Pride",
-            "alternateName": ["Teachers Pride Grading Platform", "Fav Lis Noble Tech Company Teachers Pride"],
-            "publisher": {
-              "@id": "__SITE_URL__/#organization"
-            }
-          },
-          {
-            "@type": "WebApplication",
-            "@id": "__SITE_URL__/#webapp",
-            "name": "Teachers Pride",
-            "url": "https://teachers-helper-mu.vercel.app",
-            "applicationCategory": "EducationalApplication",
-            "operatingSystem": "Web, Android, iOS",
-            "description": "Snap a photo of any handwritten or printed grade sheet. Teachers Pride extracts scores, computes 1st Term, 2nd Term, 3rd Term, and Annual totals, averages, and ranks, and generates print-ready PDF broadsheets and report cards.",
-            "screenshot": "__SITE_URL__/assets/aistudio/Gemini_Generated_Image_g119njg119njg119_bfee157c.jpeg",
-            "featureList": [
-              "Handwritten and printed mark book OCR capture",
-              "First Term, Second Term, Third Term, and Annual result calculation",
-              "Automatic class positions, averages, and letter grades",
-              "Instant print-ready PDF broadsheets and report cards"
-            ],
-            "creator": {
-              "@id": "__SITE_URL__/#organization"
-            },
-            "offers": {
-              "@type": "Offer",
-              "price": "0",
-              "priceCurrency": "USD"
-            }
-          },
-          {
-            "@type": "FAQPage",
-            "@id": "__SITE_URL__/#faq",
-            "mainEntity": [
-              {
-                "@type": "Question",
-                "name": "Does Teachers Pride work with handwritten grade sheets as well as printed ones?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Yes. Teachers Pride parses both handwritten classroom mark books and printed assessment sheets, capturing student names, subject columns, and crossed-out corrections accurately."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Does Teachers Pride calculate First Term, Second Term, Third Term, and Annual results?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Yes. Teachers Pride automatically calculates 1st Term, 2nd Term, 3rd Term, and cumulative Annual totals, averages, class positions, and promotion remarks from your uploaded sheets."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Can I edit any score before generating the final PDF?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Yes. Every extracted name and mark opens in an interactive verification grid so you can tweak any value and watch totals, averages, and ranks update instantaneously."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Which grading scales and pass thresholds are supported?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Switch anytime between Standard A-F boundaries and Honors A+-F scales. Class averages, tie rankings, and pass rates recalculate automatically."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Do I need a scanner or desktop computer?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "No. Snap a photo directly on your phone at your desk, verify the broadsheet in seconds, and export or print the PDF from mobile or desktop."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Who builds and supports Teachers Pride?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Teachers Pride is engineered and maintained by Fav Lis Noble Tech Company for modern schools and educators."
-                }
-              }
-            ]
-          }
-        ]
+        "@type": "WebApplication",
+        "name": "Teachers Pride",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "All",
+        "description": "Click to start working on the student results without stress ."
       }
     </script>
+
+    <!-- Paystack Payment Gateway Preconnects (for instant zero-lag checkout opening) -->
+    <link rel="preconnect" href="https://checkout.paystack.com" crossorigin>
+    <link rel="preconnect" href="https://api.paystack.co" crossorigin>
+    <link rel="dns-prefetch" href="https://checkout.paystack.com">
+    <link rel="dns-prefetch" href="https://api.paystack.co">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   </head>
-  <body class="bg-[#FFFFFF] text-[#0A193B] antialiased selection:bg-[#D4AF37]/25 selection:text-[#0A193B]">
+  <body class="bg-[#0B0F19] text-slate-50 antialiased selection:bg-blue-600/30 selection:text-blue-100">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
+

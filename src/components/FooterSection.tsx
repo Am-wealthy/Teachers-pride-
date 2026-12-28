@@ -2,9 +2,11 @@ import { useState } from 'react';
 import { ArrowRight, Check, Mail } from 'lucide-react';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 
-const GET_STARTED_URL = 'https://teachers-helper-mu.vercel.app';
+interface FooterSectionProps {
+  onLaunchApp: () => void;
+}
 
-export function FooterSection() {
+export function FooterSection({ onLaunchApp }: FooterSectionProps) {
   const { ref, isVisible } = useScrollReveal<HTMLElement>();
   const [copiedEmail, setCopiedEmail] = useState(false);
 
@@ -44,15 +46,14 @@ export function FooterSection() {
               </p>
 
               <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-                <a
-                  href={GET_STARTED_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-[#F3D37A] px-7 py-3 text-sm font-bold text-[#0A193B] shadow-md transition-all duration-150 hover:bg-[#FFFFFF] hover:-translate-y-0.5 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F3D37A]"
+                <button
+                  type="button"
+                  onClick={onLaunchApp}
+                  className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-[#F3D37A] px-7 py-3 text-sm font-bold text-[#0A193B] shadow-md transition-all duration-150 hover:bg-[#FFFFFF] hover:-translate-y-0.5 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F3D37A]"
                 >
                   <span>Get Started Free</span>
                   <ArrowRight className="h-4 w-4" />
-                </a>
+                </button>
               </div>
             </div>
           </div>

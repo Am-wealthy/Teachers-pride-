@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Download, SlidersHorizontal } from 'lucide-react';
-import { SAMPLE_BROADSHEETS } from '../data/sampleSheets';
+import { SAMPLE_BROADSHEETS } from '../data/landingSampleSheets';
 import { calculateBroadsheet } from '../utils/gradingEngine';
 import { downloadThirdImageReport } from '../utils/pdfGenerator';
 import { useScrollReveal } from '../hooks/useScrollReveal';
